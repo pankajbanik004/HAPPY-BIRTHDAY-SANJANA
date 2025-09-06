@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sanjana!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #4ecdc4;
+            --accent: #ffbe0b;
+            --dark: #1a1a2e;
+            --light: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 20px;
+            color: var(--light);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        
+        /* Dribbble-style card */
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 
+                        0 1px 3px rgba(255, 255, 255, 0.1) inset;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transform-style: preserve-3d;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+            max-width: 900px;
+        }
+        
+        .birthday-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            transform: rotate(30deg);
+            pointer-events: none;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: glow 2s infinite alternate;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 107, 107, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(255, 190, 11, 0.7), 0 0 30px rgba(78, 205, 196, 0.5); }
+        }
+        
+        .name {
+            font-family: 'Pacifico', cursive;
+            color: var(--accent);
+            font-size: 3.2rem;
+            display: block;
+            margin: 10px 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .birthday-date {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-weight: 600;
+        }
+        
+        /* Dribbble-style message box */
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .message-box:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .message-box h2 {
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .message-box p {
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.1rem;
+        }
+        
+        .message-box i {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Photo Album Section */
+        .album-section {
+            margin: 40px 0;
+            width: 100%;
+        }
+        
+        .album-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--accent);
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .photo-album {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 20px 10px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+        }
+        
+        .photo-album::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .album-item {
+            flex: 0 0 auto;
+            width: 300px;
+            height: 400px;
+            scroll-snap-align: start;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+        
+        .album-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .album-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .album-item:hover .album-image {
+            transform: scale(1.1);
+        }
+        
+        .watermark {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            transform: rotate(-5deg);
+        }
+        
+        .album-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 20px;
+            color: white;
+            text-align: left;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .album-item:hover .album-caption {
+            opacity: 1;
+        }
+        
+        /* Dribbble-style wishes */
+        .wishes-container {
+            margin-top: 40px;
+            display: grid;
+            gap: 25px;
+        }
+        
+        .wish {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: left;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .wish.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .wish h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .wish p {
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Dribbble-style music player */
+        .music-player {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .music-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1) rotate(12deg);
+            box-shadow: 0 12px 25px rgba(255, 107, 107, 0.5);
+        }
+        
+        .hidden-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .show-content {
+            max-height: 3000px;
+        }
+        
+        /* Floating elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.5;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), transparent);
+        }
+        
+        .square {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--secondary), transparent);
+            transform: rotate(45deg);
+        }
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid var(--accent);
+            opacity: 0.3;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+        
+        /* Dribbble-style button */
+        .dribbble-btn {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .dribbble-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 107, 107, 0.5);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .name {
+                font-size: 2.5rem;
+            }
+            
+            .birthday-date {
+                font-size: 1.4rem;
+            }
+            
+            .message-box {
+                padding: 25px;
+            }
+            
+            .album-item {
+                width: 250px;
+                height: 350px;
+            }
+            
+            .music-btn {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .album-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .birthday-card {
+                padding: 25px;
+            }
+            
+            .album-item {
+                width: 220px;
+                height: 320px;
+            }
+            
+            .wish {
+                padding: 20px;
+            }
+            
+            .album-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-elements">
+            <div class="floating-element circle" style="top: 10%; left: 5%; animation-delay: 0s;"></div>
+            <div class="floating-element square" style="top: 20%; right: 8%; animation-delay: 1s;"></div>
+            <div class="floating-element triangle" style="bottom: 15%; left: 10%; animation-delay: 2s;"></div>
+            <div class="floating-element circle" style="bottom: 25%; right: 7%; animation-delay: 3s;"></div>
+        </div>
+        
+        <div class="birthday-card">
+            <h1>Happy Birthday</h1>
+            <span class="name">Sanjana</span>
+            <div class="birthday-date">September 21</div>
+            
+            <div class="message-box" id="messageTrigger">
+                <i class="fas fa-gift"></i>
+                <h2>Click for your special surprise!</h2>
+                <p>Touch to reveal wishes, photos, and music</p>
+            </div>
+            
+            <div class="hidden-content" id="hiddenContent">
+                <!-- Photo Album Section -->
+                <div class="album-section">
+                    <h2 class="album-title">Memorable Moments</h2>
+                    <div class="photo-album">
+                        <div class="album-item">
+                            <img src="WhatsApp Image 2025-09-06 at 12.59.30_40bfdd6d.jpg" alt="Sanjana's Photo 1" class="album-image">
+                            <div class="watermark">Happy Birthday Sanjana</div>
+                            <div class="album-caption">
+                                <h3>Beautiful Smile</h3>
+                                <p>Your smile brightens every day!</p>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="1.jpg" alt="Sanjana's Photo 2" class="album-image">
+                            <div class="watermark">Happy Birthday Sanjana</div>
+                            <div class="album-caption">
+                                <h3>College Days</h3>
+                                <p>Remembering our amazing college time together!</p>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="2.jpg" alt="Sanjana's Photo 3" class="album-image">
+                            <div class="watermark">Happy Birthday Sanjana</div>
+                            <div class="album-caption">
+                                <h3>Celebration Time</h3>
+                                <p>Every moment with you is a celebration!</p>
+                            </div>
+                        </div>
+                         <div class="album-item">
+                            <img src="3.jpg" alt="Sanjana's Photo 4" class="album-image">
+                            <div class="watermark">Happy Birthday Sanjana</div>
+                            <div class="album-caption">
+                                <h3>Celebration Time</h3>
+                                <p>Every moment with you is a celebration!</p>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="sanjana img.jpg" alt="Sanjana's Photo 5" class="album-image">
+                            <div class="watermark">Happy Birthday Sanjana</div>
+                            <div class="album-caption">
+                                <h3>Special Day</h3>
+                                <p>You make every day special for everyone around you!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wishes-container">
+                    <div class="wish">
+                        <h3>Happy Birthday Sanjana!</h3>
+                        <p>Wishing you a day filled with happiness and a year filled with joy. May all your dreams and wishes come true on this special day and always!</p>
+                    </div>
+                    
+                    <div class="wish">
+                        <h3>You're Amazing!</h3>
+                        <p>On your special day, I hope you realize how wonderful you are and how much you're loved by everyone around you. Your smile brightens every room!</p>
+                    </div>
+                    
+                    <div class="wish">
+                        <h3>Many Happy Returns!</h3>
+                        <p>May your birthday be the start of a year filled with good luck, good health, and much happiness. Cheers to another fantastic year ahead!</p>
+                    </div>
+                </div>
+                
+                <div class="music-player">
+                    <div class="music-btn" id="playButton">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <audio id="birthdaySong" loop>
+                        <source src="WhatsApp Audio 2025-09-06 at 12.34.22_6bab481f.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+                
+                <button class="dribbble-btn" id="loveButton">
+                    <i class="fas fa-heart"></i> Send Love to Sanjana
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const messageTrigger = document.getElementById('messageTrigger');
+            const hiddenContent = document.getElementById('hiddenContent');
+            const playButton = document.getElementById('playButton');
+            const birthdaySong = document.getElementById('birthdaySong');
+            const loveButton = document.getElementById('loveButton');
+            const wishes = document.querySelectorAll('.wish');
+            let isPlaying = false;
+            
+            // Message box click handler
+            messageTrigger.addEventListener('click', function() {
+                hiddenContent.classList.toggle('show-content');
+                
+                // Animate wishes with delay
+                wishes.forEach((wish, index) => {
+                    setTimeout(() => {
+                        wish.classList.add('show');
+                    }, 500 * (index + 1));
+                });
+                
+                // Create floating hearts
+                createHearts();
+                
+                // Start playing music automatically
+                if (!isPlaying) {
+                    birthdaySong.play();
+                    playButton.innerHTML = '<i class="fas fa-pause"></i>';
+                    isPlaying = true;
+                }
+            });
+            
+            // Music play button
+            playButton.addEventListener('click', function() {
+                if (isPlaying) {
+                    birthdaySong.pause();
+                    playButton.innerHTML = '<i class="fas fa-play"></i>';
+                } else {
+                    birthdaySong.play();
+                    playButton.innerHTML = '<i class="fas fa-pause"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Love button handler
+            loveButton.addEventListener('click', function() {
+                createHearts();
+                
+                // Button animation
+                loveButton.innerHTML = '<i class="fas fa-heart"></i> Love Sent!';
+                loveButton.style.background = 'linear-gradient(45deg, #ff6b6b, #ff8e53)';
+                
+                setTimeout(() => {
+                    loveButton.innerHTML = '<i class="fas fa-heart"></i> Send More Love';
+                }, 2000);
+            });
+            
+            // Create floating hearts animation
+            function createHearts() {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '<i class="fas fa-heart" style="color: #ff6b6b;"></i>';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+                    heart.style.opacity = '0';
+                    heart.style.zIndex = '9999';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '100vh';
+                    heart.style.pointerEvents = 'none';
+                    document.body.appendChild(heart);
+                    
+                    // Animate the heart
+                    const animation = heart.animate([
+                        { top: '100vh', opacity: 1 },
+                        { top: Math.random() * 100 + 'vh', opacity: 0.8 },
+                        { top: '-10vh', opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 4000,
+                        easing: 'cubic-bezier(0.250, 0.460, 0.450, 0.940)'
+                    });
+                    
+                    // Remove element after animation completes
+                    animation.onfinish = () => heart.remove();
+                }
+            }
+            
+            // Add mousemove effect for Dribbble-like interaction
+            document.addEventListener('mousemove', function(e) {
+                const card = document.querySelector('.birthday-card');
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+            
+            // Reset card transform when mouse leaves
+            document.addEventListener('mouseleave', function() {
+                const card = document.querySelector('.birthday-card');
+                card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            });
+            
+            // Auto-scroll the photo album
+            let scrollDirection = 1;
+            setInterval(() => {
+                const album = document.querySelector('.photo-album');
+                if (album) {
+                    album.scrollLeft += scrollDirection * 2;
+                    
+                    if (album.scrollLeft >= (album.scrollWidth - album.clientWidth)) {
+                        scrollDirection = -1;
+                    } else if (album.scrollLeft <= 0) {
+                        scrollDirection = 1;
+                    }
+                }
+            }, 50);
+        });
+    </script>
+</body>
+</html>
